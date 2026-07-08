@@ -1,0 +1,15 @@
+# 学習済みモデル本体（再生成可能）
+mnist_mlp.keras
+mnist_savedmodel/
+training_history.pdf
+
+# Python キャッシュ
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# 旧アプローチ（TF.js 変換）
+convert_tfjs.py

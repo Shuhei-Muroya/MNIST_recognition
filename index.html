@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNIST 手書き数字認識デモ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- ヘッダー -->
+  <h1>MNIST 手書き数字認識</h1>
+  <p class="subtitle">マウス（またはタッチ）で数字（0〜9）を書いて「判別する」を押してください</p>
+
+  <!-- キャンバス & ボタン -->
+  <div class="canvas-section">
+    <div class="canvas-wrapper">
+      <canvas id="drawCanvas" width="280" height="280"></canvas>
+      <div class="canvas-hint" id="canvasHint">ここに数字を描いてください</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-predict" id="predictBtn" disabled>判別する</button>
+      <button class="btn btn-clear"   id="clearBtn">消去</button>
+    </div>
+  </div>
+
+  <!-- モデル選択トグル -->
+  <div class="model-selector" id="modelSelector">
+    <button class="seg-btn active" data-mode="both">両方</button>
+    <button class="seg-btn"        data-mode="nn"  >NN のみ</button>
+    <button class="seg-btn"        data-mode="lr"  >ロジスティック</button>
+  </div>
+
+  <!-- ステータス -->
+  <div class="status" id="status">モデルを読み込み中...</div>
+
+  <!-- 結果表示 -->
+  <div class="results" id="results">
+
+    <!-- NN カード -->
+    <div class="result-card" id="nn-card">
+      <div class="card-header">🧠 ニューラルネットワーク（MLP）</div>
+      <div class="pred-row">
+        <span class="pred-label">予測結果：</span>
+        <span class="pred-val"  id="nn-pred">—</span>
+      </div>
+      <div class="prob-section-title">各クラスの確率</div>
+      <div class="prob-list" id="nn-probs"></div>
+    </div>
+
+    <!-- Logistic Regression カード -->
+    <div class="result-card" id="lr-card">
+      <div class="card-header">📊 多項ロジスティック回帰</div>
+      <div class="pred-row">
+        <span class="pred-label">予測結果：</span>
+        <span class="pred-val"  id="lr-pred">—</span>
+      </div>
+      <div class="prob-section-title">各クラスの確率</div>
+      <div class="prob-list" id="lr-probs"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
