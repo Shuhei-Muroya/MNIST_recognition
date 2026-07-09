@@ -66,7 +66,6 @@ h1 {
   box-shadow: 0 0 0 4px #0f1520, 0 0 0 5px #2a3a5a;
 }
 
-/* キャンバス上のヒントテキスト */
 .canvas-hint {
   position: absolute;
   inset: 0;
@@ -120,11 +119,77 @@ h1 {
 .btn-clear:hover  { background: #1e2c44; color: #c8d8f0; }
 .btn-clear:active { background: #161e30; }
 
+/* ── コントロール行（モード + モデル選択） ──────────────── */
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* ── リアルタイムトグル ─────────────────────────────────── */
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mode-label {
+  font-size: 0.82rem;
+  color: #3a5070;
+  transition: color 0.2s;
+  font-weight: 600;
+}
+.mode-label.active {
+  color: #8ec4f8;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #1a2436;
+  border: 1px solid #2a3a5a;
+  border-radius: 24px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  top: 2px;
+  background: #4a6480;
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+input:checked + .toggle-slider {
+  background: #163060;
+  border-color: #3060b8;
+}
+input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+  background: #4ecca3;
+}
+
 /* ── モデル選択トグル ───────────────────────────────────── */
 .model-selector {
   display: flex;
-  justify-content: center;
-  margin: 0 auto 14px;
   width: fit-content;
   border: 1px solid #2a3a5a;
   border-radius: 8px;
@@ -143,9 +208,7 @@ h1 {
   transition: background 0.15s, color 0.15s;
   letter-spacing: 0.02em;
 }
-.seg-btn:last-child {
-  border-right: none;
-}
+.seg-btn:last-child { border-right: none; }
 .seg-btn.active {
   background: #2050a0;
   color: #d8eaff;
@@ -157,9 +220,6 @@ h1 {
 .seg-btn:disabled {
   color: #2a3a5a;
   cursor: not-allowed;
-}
-.seg-btn:disabled.active {
-  background: #1a2436;
 }
 
 /* ── ステータスバー ─────────────────────────────────────── */
@@ -177,7 +237,7 @@ h1 {
 
 /* ── 結果エリア ─────────────────────────────────────────── */
 .results {
-  display: none; /* 判別後に flex に切り替え */
+  display: none;
   gap: 14px;
 }
 
@@ -200,7 +260,6 @@ h1 {
   border-bottom: 1px solid #1e2c44;
 }
 
-/* 予測ラベル */
 .pred-row {
   display: flex;
   align-items: baseline;
@@ -261,7 +320,7 @@ h1 {
   height: 100%;
   border-radius: 5px;
   background: #2e4878;
-  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.15s ease-out;
 }
 .prob-bar-fill.top {
   background: linear-gradient(90deg, #3aaa88, #4ecca3);
@@ -286,4 +345,5 @@ h1 {
   #drawCanvas   { width: 260px !important; height: 260px !important; }
   .pred-val     { font-size: 2rem; }
   .seg-btn      { padding: 7px 14px; font-size: 0.76rem; }
+  .controls-row { gap: 12px; }
 }

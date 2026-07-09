@@ -11,7 +11,7 @@
 
   <!-- ヘッダー -->
   <h1>MNIST 手書き数字認識</h1>
-  <p class="subtitle">マウス（またはタッチ）で数字（0〜9）を書いて「判別する」を押してください</p>
+  <p class="subtitle">マウス（またはタッチ）で数字（0〜9）を書いてください</p>
 
   <!-- キャンバス & ボタン -->
   <div class="canvas-section">
@@ -25,11 +25,26 @@
     </div>
   </div>
 
-  <!-- モデル選択トグル -->
-  <div class="model-selector" id="modelSelector">
-    <button class="seg-btn active" data-mode="both">両方</button>
-    <button class="seg-btn"        data-mode="nn"  >NN のみ</button>
-    <button class="seg-btn"        data-mode="lr"  >ロジスティック</button>
+  <!-- モード & モデル選択 -->
+  <div class="controls-row">
+
+    <!-- リアルタイムトグル -->
+    <div class="mode-toggle">
+      <span class="mode-label" id="labelManual">手動</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="realtimeToggle">
+        <span class="toggle-slider"></span>
+      </label>
+      <span class="mode-label" id="labelRealtime">リアルタイム</span>
+    </div>
+
+    <!-- モデル選択 -->
+    <div class="model-selector" id="modelSelector">
+      <button class="seg-btn active" data-mode="both">両方</button>
+      <button class="seg-btn"        data-mode="nn"  >NN のみ</button>
+      <button class="seg-btn"        data-mode="lr"  >ロジスティック</button>
+    </div>
+
   </div>
 
   <!-- ステータス -->
